@@ -161,7 +161,7 @@ export class Planet {
 
   // ── Orbital Position Update ───────────────────────────────────────────────
 
-  update(julianDate: number, wallTimeSec: number): void {
+  update(julianDate: number, dt: number, totalTime = 0): void {
     // Update position from Keplerian mechanics
     const pos = keplerianToCartesian(this.data.orbit, julianDate, this.auToScene);
     this.group.position.copy(pos);
@@ -169,15 +169,15 @@ export class Planet {
     // Axial rotation
     const rotPerSec = (2.0 * Math.PI) / (Math.abs(this.data.rotationPeriodHrs) * 3600);
     const dir = this.data.rotationPeriodHrs < 0 ? -1 : 1;
-    this.lod.rotation.y += dir * rotPerSec * wallTimeSec * 0.016; // approximate frame dt
+    this.lod.rotation.y += dir * rotPerSec * dt;
 
     // Cloud layer slower rotation
     const clouds = this.group.getObjectByName('clouds');
-    if (clouds) clouds.rotation.y += dir * rotPerSec * wallTimeSec * 0.016 * 0.6;
+    if (clouds) clouds.rotation.y += dir * rotPerSec * dt * 0.6;
 
     // Update gas giant time uniform
     if (this.gasUniforms) {
-      this.gasUniforms.uTime.value = wallTimeSec;
+      this.gasUniforms.uTime.value = totalTime;
     }
   }
 

@@ -13,17 +13,11 @@ import {
 /**
  * Post-processing pipeline:
  *  RenderPass → UnrealBloomPass → OutputPass (ACES Filmic) → SMAAPass
- *
- * Optional selective bloom: objects on BLOOM_LAYER get full bloom,
- * objects on default layer get anti-aliased output only.
  */
 export class PostProcessor {
   public readonly composer:   EffectComposer;
   private bloomPass:          UnrealBloomPass;
   private bloomEnabled = true;
-
-  /** Layer index for objects that should receive bloom (Sun, stars) */
-  static readonly BLOOM_LAYER = 1;
 
   constructor(
     renderer: THREE.WebGLRenderer,

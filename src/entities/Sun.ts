@@ -84,15 +84,11 @@ export class Sun {
 
   /** Called every frame with simulation time (seconds since epoch) */
   update(timeSec: number): void {
-    this.uniforms.uTime.value = timeSec * 0.001; // slower drift for sun
-    this.mesh.rotation.y = timeSec * 0.00005;    // very slow axial rotation
+    this.uniforms.uTime.value = timeSec * 0.5; // active solar surface granulation
+    this.mesh.rotation.y = timeSec * 0.00005;  // very slow axial rotation
   }
 
   addTo(scene: THREE.Scene): void {
     scene.add(this.group);
-  }
-
-  setBloomLayer(bloomLayer: number): void {
-    this.mesh.layers.enable(bloomLayer);
   }
 }

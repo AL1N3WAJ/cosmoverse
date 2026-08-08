@@ -443,6 +443,7 @@ export class HUD {
 
   bindKeyboardShortcuts() {
     window.addEventListener('keydown', e => {
+      if (document.getElementById('galaxy-layer')?.style.display === 'none') return;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 
       const key = e.key.toLowerCase();

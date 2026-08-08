@@ -174,8 +174,8 @@ export const SOLAR_SYSTEM_DATA: PlanetData[] = [
     rotationPeriodHrs: 23.934,
     textures: {
       map: `${SSS}/2k_earth_daymap.jpg`,
-      normalMap: `${SSS}/2k_earth_normal_map.tif`,
-      specularMap: `${SSS}/2k_earth_specular_map.tif`,
+      normalMap: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_normal_2048.jpg',
+      specularMap: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_specular_2048.jpg',
       cloudsMap: `${SSS}/2k_earth_clouds.jpg`,
     },
     hasAtmosphere: true,

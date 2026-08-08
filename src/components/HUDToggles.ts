@@ -18,8 +18,9 @@ interface ToggleConfig {
  * Rendered as a vertical pill stack (top-right, below telemetry in galaxy mode / standalone in solar mode).
  */
 export class HUDToggles {
-  private el:      HTMLElement;
-  private states:  Map<string, boolean> = new Map();
+  private el:           HTMLElement;
+  private sceneManager: SceneManager;
+  private states:       Map<string, boolean> = new Map();
 
   constructor(
     container:       HTMLElement,
@@ -29,6 +30,7 @@ export class HUDToggles {
     constellations:  ConstellationLines,
     eclipticGrid:    THREE.GridHelper,
   ) {
+    this.sceneManager = sceneManager;
     const toggles: ToggleConfig[] = [
       {
         id: 'bloom',
@@ -115,8 +117,9 @@ export class HUDToggles {
       });
     });
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts (only in solar mode)
     window.addEventListener('keydown', e => {
+      if (this.sceneManager.getMode() !== 'solar') return;
       if (['INPUT','TEXTAREA','SELECT'].includes((e.target as Element).tagName)) return;
       const k = e.key.toLowerCase();
       if (k === 'b') document.getElementById('toggle-bloom')!.click();

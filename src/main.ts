@@ -68,7 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Sun
   const sun = new Sun(SUN_DATA);
   sun.addTo(sceneManager.scene);
-  sun.setBloomLayer(1);  // receives UnrealBloom
 
   // Ecliptic Grid (visible in XZ plane, Y-up world)
   const eclipticGrid = new THREE.GridHelper(
@@ -115,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── UI Components ─────────────────────────────────────────────────────────
   const infoPanel    = new InfoPanel(appContainer);
   const searchBar    = new SearchBar(appContainer);
-  const timeControls = new TimeControls(appContainer, timeManager);
+  const timeControls = new TimeControls(appContainer, timeManager, () => sceneManager.getMode());
   const hudToggles   = new HUDToggles(
     appContainer,
     sceneManager,
@@ -139,14 +138,16 @@ document.addEventListener('DOMContentLoaded', () => {
       modeBtn.textContent = galaxyMode ? '🪐 Solar System' : '🌌 Galaxy Survey';
 
       if (galaxyMode) {
+        sceneManager.setGalaxyMode();
+
         // Lazy-initialize galaxy scene on first entry
         if (!galaxyInitialized) {
           galaxyInitialized = true;
           try {
-            // Create a separate container layer for galaxy (behind solar UI)
+            // Create a separate container layer for galaxy (above solar canvas)
             const galaxyLayer = document.createElement('div');
             galaxyLayer.id    = 'galaxy-layer';
-            galaxyLayer.style.cssText = 'position:absolute;inset:0;z-index:0;';
+            galaxyLayer.style.cssText = 'position:absolute;inset:0;z-index:1;';
             appContainer.prepend(galaxyLayer);
 
             galaxyScene      = new GalaxyScene(galaxyLayer);
@@ -161,7 +162,11 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
 
-        // Hide solar UI, show galaxy layer
+        // Hide solar canvas & controls, show galaxy layer
+        sceneManager.renderer.domElement.style.display = 'none';
+        sceneManager.labelRenderer.domElement.style.display = 'none';
+        sceneManager.controls.enabled = false;
+
         document.getElementById('search-bar')?.parentElement?.style.setProperty('display', 'none');
         document.getElementById('time-controls')?.style.setProperty('display', 'none');
         document.getElementById('hud-toggles')?.style.setProperty('display', 'none');
@@ -169,6 +174,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       } else {
         // Return to solar system
+        sceneManager.setSolarMode();
+        sceneManager.renderer.domElement.style.display = '';
+        sceneManager.labelRenderer.domElement.style.display = '';
+        sceneManager.controls.enabled = true;
+
         document.getElementById('search-bar')?.parentElement?.style.setProperty('display', '');
         document.getElementById('time-controls')?.style.setProperty('display', '');
         document.getElementById('hud-toggles')?.style.setProperty('display', '');
@@ -200,9 +210,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Galaxy landmarks — switch to galaxy mode
-    if (['bootes_void', 'sloan_wall', 'quasar_dawn'].includes(id)) {
-      modeBtn?.click(); // enter galaxy mode
-      setTimeout(() => galaxyScene?.flyToLandmark(id.replace('_void', '').replace('_wall', '').replace('quasar_dawn', 'quasar_dawn')), 400);
+    const LANDMARK_MAP: Record<string, string> = {
+      bootes_void: 'bootes',
+      sloan_wall: 'sloan_wall',
+      quasar_dawn: 'quasar_dawn',
+    };
+    const landmark = LANDMARK_MAP[id];
+    if (landmark) {
+      if (!galaxyMode) modeBtn?.click(); // enter galaxy mode
+      setTimeout(() => galaxyScene?.flyToLandmark(landmark), 400);
     }
   });
 
@@ -251,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Update all planets
     for (const planet of planets) {
-      planet.update(jd, totalTime);
+      planet.update(jd, dt, totalTime);
     }
 
     // Update asteroid belt at wall-clock speed (visual only)

@@ -49,9 +49,10 @@ export class AsteroidBelt {
 
     for (let i = 0; i < count; i++) {
       const angle  = Math.random() * 2.0 * Math.PI;
-      const radius = (INNER_AU + Math.random() * (OUTER_AU - INNER_AU)) * auToScene;
-      // Kepler: period ∝ a^1.5 → speed ∝ a^-0.5
-      const speed  = 0.00008 / Math.sqrt(radius / auToScene);
+      const radius   = (INNER_AU + Math.random() * (OUTER_AU - INNER_AU)) * auToScene;
+      const radiusAU = radius / auToScene;
+      // Kepler 3rd law: period T ∝ a^1.5 → angular speed ω ∝ a^-1.5
+      const speed    = 0.00035 / Math.pow(radiusAU, 1.5);
       const height = (Math.random() - 0.5) * 1.5 * auToScene * 0.05;
 
       this.orbitalAngles[i]  = angle;

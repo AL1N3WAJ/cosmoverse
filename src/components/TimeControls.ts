@@ -11,11 +11,11 @@ export class TimeControls {
   private el:       HTMLElement;
   private tm:       TimeManager;
   private _dateEl:  HTMLElement | null = null;
-  private _onScaleToggle?: (trueScale: boolean) => void;
-  private _isTrueScale = false;
+  private _getMode?: () => 'solar' | 'galaxy';
 
-  constructor(container: HTMLElement, timeManager: TimeManager) {
+  constructor(container: HTMLElement, timeManager: TimeManager, getMode?: () => 'solar' | 'galaxy') {
     this.tm = timeManager;
+    this._getMode = getMode;
     this.el = document.createElement('div');
     this.el.className = 'time-controls glass-card';
     this.el.id        = 'time-controls';
@@ -63,14 +63,6 @@ export class TimeControls {
           </div>
         </div>
 
-        <!-- Visual / True Scale Toggle -->
-        <div class="time-scale-toggle-block">
-          <span class="time-label">Scene Scale</span>
-          <button class="time-scale-toggle-btn" id="time-scale-toggle" title="Toggle true astronomical scale">
-            <span id="time-scale-label">Visual Scale</span>
-          </button>
-        </div>
-
       </div>
     `;
 
@@ -81,10 +73,6 @@ export class TimeControls {
 
     // Register tick listener to update date display
     this.tm.onTick(() => this._updateDateDisplay());
-  }
-
-  onScaleToggle(cb: (trueScale: boolean) => void): void {
-    this._onScaleToggle = cb;
   }
 
   private _bindEvents(): void {
@@ -99,8 +87,9 @@ export class TimeControls {
       playIcon.innerHTML = playing ? PAUSE_PATH : PLAY_PATH;
     });
 
-    // Space bar shortcut
+    // Space bar shortcut (only in solar mode)
     window.addEventListener('keydown', e => {
+      if (this._getMode && this._getMode() !== 'solar') return;
       if (e.code === 'Space' && !['INPUT','TEXTAREA','SELECT'].includes((e.target as Element).tagName)) {
         e.preventDefault();
         const playing = this.tm.togglePlay();
@@ -127,15 +116,6 @@ export class TimeControls {
       this.tm.setScale(scale);
       document.querySelectorAll('.time-scale-pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-    });
-
-    // Visual / True scale toggle
-    document.getElementById('time-scale-toggle')!.addEventListener('click', () => {
-      this._isTrueScale = !this._isTrueScale;
-      const label = document.getElementById('time-scale-label')!;
-      label.textContent = this._isTrueScale ? 'True Scale' : 'Visual Scale';
-      document.getElementById('time-scale-toggle')!.classList.toggle('active', this._isTrueScale);
-      this._onScaleToggle?.(this._isTrueScale);
     });
   }
 

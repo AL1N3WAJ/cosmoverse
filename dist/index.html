@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CosmoVerse 3D — Interactive Solar System & Galaxy Visualization</title>
+    <meta name="description" content="Explore our solar system with real Keplerian orbital mechanics, custom GLSL planetary shaders, and 240,000 SDSS galaxies in a stunning 3D astronomy app." />
+    <meta name="keywords" content="solar system, 3D astronomy, WebGL, Three.js, orbital mechanics, SDSS, galaxy, planets" />
+    <meta name="author" content="CosmoVerse-3D" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="CosmoVerse 3D — Interactive Astronomy" />
+    <meta property="og:description" content="Real orbital mechanics, custom planet shaders, and 240k SDSS galaxies." />
+    <meta property="og:type" content="website" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23030308'/><circle cx='50' cy='50' r='18' fill='%23ffaa33'/><ellipse cx='50' cy='50' rx='40' ry='12' fill='none' stroke='%2300f0ff' stroke-width='2' opacity='0.6'/></svg>" />
+
+    <!-- Google Fonts preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script type="module" crossorigin src="/assets/index-CaVndgQa.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/three-Dlt57DL1.js">
+    <link rel="modulepreload" crossorigin href="/assets/gsap-CSDGkg70.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DpB5hD7-.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- FPS counter — updated by RenderLoop -->
+      <div id="hud-fps" class="hud-fps" aria-label="Frames per second">60 FPS</div>
+
+      <!-- Mode toggle button -->
+      <button id="btn-mode-toggle" class="mode-toggle-btn glass-card" title="Switch between Solar System and Galaxy Survey modes">
+        🌌 Galaxy Survey
+      </button>
+    </div>
+  </body>
+</html>

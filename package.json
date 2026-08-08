@@ -1,0 +1,23 @@
+{
+  "name": "cosmoverse-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vite": "^8.2.0",
+    "vite-plugin-glsl": "^1.3.1"
+  },
+  "dependencies": {
+    "@tweenjs/tween.js": "^25.0.0",
+    "@types/three": "^0.176.0",
+    "gsap": "^3.13.0",
+    "lucide": "^1.28.0",
+    "three": "^0.176.0"
+  }
+}
